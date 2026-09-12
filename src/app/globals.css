@@ -1,26 +1,131 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Government Green & White Theme */
+  --gov-green-900: #013220;
+  --gov-green-800: #014421;
+  --gov-green-700: #016630;
+  --gov-green-600: #01833d;
+  --gov-green-500: #00A651;
+  --gov-green-400: #2ebd72;
+  --gov-green-300: #6cd99a;
+  --gov-green-100: #e6f7ed;
+  --gov-green-50:  #f0faf4;
+  --gov-gold:      #C9A84C;
+  --gov-gold-light:#F0D080;
+
+  --bg-primary:   #ffffff;
+  --bg-secondary: #f0faf4;
+  --text-primary: #0a1a10;
+  --text-muted:   #4a6957;
+  --border-color: #c8e6d4;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  min-height: 100vh;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--gov-green-50); }
+::-webkit-scrollbar-thumb { background: var(--gov-green-400); border-radius: 3px; }
+
+/* Global animations */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes shimmer {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+@keyframes pulse-green {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0, 166, 81, 0.4); }
+  50%       { box-shadow: 0 0 0 8px rgba(0, 166, 81, 0); }
+}
+@keyframes floatUp {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
+}
+@keyframes countUp {
+  from { opacity: 0; transform: scale(0.8); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.animate-fadeInUp  { animation: fadeInUp 0.6s ease-out forwards; }
+.animate-floatUp   { animation: floatUp 3s ease-in-out infinite; }
+.animate-pulse-green { animation: pulse-green 2s infinite; }
+
+/* Gov card style */
+.gov-card {
+  background: white;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(1, 100, 50, 0.06);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.gov-card:hover {
+  box-shadow: 0 8px 32px rgba(1, 100, 50, 0.12);
+  transform: translateY(-2px);
+}
+
+/* Gov button */
+.btn-gov {
+  background: linear-gradient(135deg, var(--gov-green-700) 0%, var(--gov-green-500) 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 24px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 14px rgba(1, 131, 61, 0.3);
+}
+.btn-gov:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(1, 131, 61, 0.4);
+}
+.btn-gov:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Progress bar shimmer */
+.progress-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+  animation: shimmer 1.8s infinite;
+}
+
+/* Status badge */
+.badge-active {
+  background: var(--gov-green-100);
+  color: var(--gov-green-700);
+  border: 1px solid var(--gov-green-300);
+}
+.badge-ended {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+.badge-pending {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #e2e8f0;
 }
